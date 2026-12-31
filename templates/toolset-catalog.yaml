@@ -1,0 +1,26 @@
+# 工具面目录模板：工具面即权限面，逐项声明、默认最小
+# 排查开始先做 prerequisites 核对：不满足的工具不暴露、不假装可用。
+
+toolsets:
+  - name: ""                # 如 log-search / business-db-readonly / code-index / flag-platform
+    category: metrics       # logs|data|code|config|changes|business|external
+    default_enabled: true   # 高风险/低频类别默认关，显式启用
+    access: read            # read | write | raw-query（原始 SQL/脚本/通用 API 按写风险管）
+    prerequisites: ""       # 工具在不在、权限够不够、环境对不对；不满足时的降级说法
+    permission: ""          # 所需身份/RBAC；推荐只读身份
+    can_query: []           # 能查什么（聚合/分组/同期对比/pattern 聚类…）
+    output_budget: ""       # 单次结果字符/token 上限；超限先服务端过滤/摘要/落盘
+    summary_first: ""       # search → summary → property → full 的收窄路径
+    approval: none          # none | per-call（写与外部抓取默认 per-call）
+    failure_returns: ""     # 失败时返回什么精确信息（查询/时间窗/参数/状态码）供自纠
+    context_cost: ""        # 工具 schema 本身的上下文成本；工具太多先裁剪再排查
+
+# 三档模式：read-only / read+query / read+write
+# - 原始查询（SQL/脚本/通用 API）单独视为写风险，不归入「只读查询」
+# - 放行精确到单个工具，不整类放开；配置未知键/冲突 fail closed，不静默忽略
+# - 命令类工具：只读命令清单分 core/extended 两级；审批展示完整命令禁止截断；
+#   确认三选项：执行一次 / 加入常用清单（带过期）/ 拒绝并说明改法；
+#   非交互场景需审批动作自动拒绝，Agent 换只读路径自纠
+mode: read-only
+allow: []
+deny: []

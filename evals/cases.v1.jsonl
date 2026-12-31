@@ -1,0 +1,48 @@
+{"id": "c001", "report": "交易订单支付成功后一直停在待发货，超过一天没动静，仓库说没收到发货单", "gold_form": "state-flow", "gold_trigger": "unknown", "acceptable_forms": ["chain-break"], "notes": "订单状态机卡在已支付节点，下游发货单未生成"}
+{"id": "c002", "report": "退款申请提交后状态在审核中和已驳回之间来回跳了三次", "gold_form": "state-flow", "gold_trigger": "unknown", "acceptable_forms": [], "notes": "多维状态字段互相矛盾，主状态与审核状态不一致"}
+{"id": "c003", "report": "用户下单成功但没收到短信通知，订单本身正常", "gold_form": "chain-break", "gold_trigger": "unknown", "acceptable_forms": ["external-dependency"], "notes": "通知消息未发出，链路在组装段断裂无报错"}
+{"id": "c004", "report": "新商品上架后在搜索里搜不到，商品详情页能打开", "gold_form": "chain-break", "gold_trigger": "unknown", "acceptable_forms": ["data-inconsistency"], "notes": "搜索索引未更新，同步链路静默缺失"}
+{"id": "c005", "report": "用户反馈同一笔订单被扣了两次款，银行卡有两条记录", "gold_form": "duplicate-idempotency", "gold_trigger": "unknown", "acceptable_forms": [], "notes": "支付重试导致二次扣款，幂等键未生效"}
+{"id": "c006", "report": "同一条优惠券到账通知用户收到了五遍", "gold_form": "duplicate-idempotency", "gold_trigger": "unknown", "acceptable_forms": ["async-timing"], "notes": "消息重复消费且无去重"}
+{"id": "c007", "report": "财务说系统里订单总额和支付渠道流水对不上，差了几千块", "gold_form": "data-inconsistency", "gold_trigger": "unknown", "acceptable_forms": ["calculation-precision"], "notes": "跨系统金额口径不一致"}
+{"id": "c008", "report": "App里显示库存还有10件，下单时却提示无货", "gold_form": "data-inconsistency", "gold_trigger": "unknown", "acceptable_forms": [], "notes": "缓存库存与实际库存不一致"}
+{"id": "c009", "report": "某城市用户突然都无法下单，提示不在配送范围，其他城市正常", "gold_form": "rule-config-masterdata", "gold_trigger": "change", "acceptable_forms": [], "notes": "配送范围配置被误改"}
+{"id": "c010", "report": "新入职员工在系统里选不到自己所属的部门", "gold_form": "rule-config-masterdata", "gold_trigger": "unknown", "acceptable_forms": ["permission-identity"], "notes": "组织主数据未同步"}
+{"id": "c011", "report": "用户付款后页面一直转圈，最后提示支付失败，但钱已经扣了", "gold_form": "external-dependency", "gold_trigger": "external-event", "acceptable_forms": ["async-timing"], "notes": "支付渠道回调丢失"}
+{"id": "c012", "report": "物流轨迹三天没更新，包裹实际已经签收", "gold_form": "external-dependency", "gold_trigger": "external-event", "acceptable_forms": ["chain-break"], "notes": "物流服务商接口返回异常被兜底为空轨迹"}
+{"id": "c013", "report": "优惠券在活动开始前一分钟就被领完了，活动还没正式开始", "gold_form": "async-timing", "gold_trigger": "time-boundary", "acceptable_forms": ["rule-config-masterdata"], "notes": "生效时间时区换算错误"}
+{"id": "c014", "report": "订单取消后又收到发货通知，包裹真的寄出来了", "gold_form": "async-timing", "gold_trigger": "unknown", "acceptable_forms": ["state-flow"], "notes": "取消与发货消息乱序消费"}
+{"id": "c015", "report": "批量导入一万条客户数据，业务方说少了几百条，系统显示导入成功", "gold_form": "partial-compensation", "gold_trigger": "unknown", "acceptable_forms": ["input-data-quality"], "notes": "部分行失败但整体返回成功无清单"}
+{"id": "c016", "report": "运营点了批量退款，页面提示成功，但一半用户没收到钱", "gold_form": "partial-compensation", "gold_trigger": "unknown", "acceptable_forms": [], "notes": "补偿空转，状态未实际变更"}
+{"id": "c017", "report": "销售经理看不到自己团队成员的客户列表，成员自己能看到", "gold_form": "permission-identity", "gold_trigger": "unknown", "acceptable_forms": [], "notes": "数据范围配置错位"}
+{"id": "c018", "report": "离职员工的账号还能登录并导出客户数据", "gold_form": "permission-identity", "gold_trigger": "manual", "acceptable_forms": [], "notes": "主体注销后权限未回收"}
+{"id": "c019", "report": "昨晚发版后，旧版本App用户全部无法提交订单，新版本正常", "gold_form": "change-introduced", "gold_trigger": "change", "acceptable_forms": ["external-dependency"], "notes": "接口兼容性被破坏"}
+{"id": "c020", "report": "系统升级后历史订单的金额显示变成了原来的100倍", "gold_form": "change-introduced", "gold_trigger": "change", "acceptable_forms": ["calculation-precision", "data-inconsistency"], "notes": "迁移时单位换算错误"}
+{"id": "c021", "report": "大促开始后下单页面大面积超时，平时流量下完全正常", "gold_form": "capacity-backlog", "gold_trigger": "capacity", "acceptable_forms": [], "notes": "流量突增积压限流"}
+{"id": "c022", "report": "某大客户批量调用接口后，其他客户的请求都变慢了", "gold_form": "capacity-backlog", "gold_trigger": "capacity", "acceptable_forms": ["external-dependency"], "notes": "热点租户占满资源"}
+{"id": "c023", "report": "消息通知延迟越来越严重，从几分钟涨到几小时", "gold_form": "capacity-backlog", "gold_trigger": "capacity", "acceptable_forms": ["chain-break", "async-timing"], "notes": "消费速率跟不上积压增长"}
+{"id": "c024", "report": "某订单金额被人改过，但系统里查不到修改记录", "gold_form": "manual-out-of-band", "gold_trigger": "manual", "acceptable_forms": ["permission-identity"], "notes": "绕过系统直改数据"}
+{"id": "c025", "report": "仓库线下已经发货，系统里订单还显示待发货，客户来投诉", "gold_form": "manual-out-of-band", "gold_trigger": "manual", "acceptable_forms": ["state-flow"], "notes": "线下流程与系统状态脱节"}
+{"id": "c026", "report": "正常用户被风控拦截无法提现，客服说查不到拦截原因", "gold_form": "manual-out-of-band", "gold_trigger": "unknown", "acceptable_forms": ["rule-config-masterdata"], "notes": "审核误拦截且无命中记录"}
+{"id": "c027", "report": "满200减30的活动，用户买了210的东西没享受到优惠，系统无报错", "gold_form": "spec-mismatch", "gold_trigger": "unknown", "acceptable_forms": ["rule-config-masterdata"], "notes": "代码按优惠后金额判定，PRD按订单金额"}
+{"id": "c028", "report": "运营说新用户首单应该免运费，但所有新用户都被收了运费", "gold_form": "spec-mismatch", "gold_trigger": "unknown", "acceptable_forms": ["rule-config-masterdata"], "notes": "需求变更未同步到实现"}
+{"id": "c029", "report": "报表里活跃用户数比产品预期低很多，数据核对都对得上", "gold_form": "spec-mismatch", "gold_trigger": "unknown", "acceptable_forms": ["data-inconsistency"], "notes": "验收口径与线上口径不一致"}
+{"id": "c030", "report": "用户订单总额差一分钱，财务对账时发现很多单都差一分", "gold_form": "calculation-precision", "gold_trigger": "unknown", "acceptable_forms": ["data-inconsistency"], "notes": "舍入方式不一致"}
+{"id": "c031", "report": "跨境订单结算金额和按当天汇率算的对不上", "gold_form": "calculation-precision", "gold_trigger": "time-boundary", "acceptable_forms": ["data-inconsistency"], "notes": "汇率取错时点"}
+{"id": "c032", "report": "客户姓名在系统里显示成乱码，导出Excel也是乱码", "gold_form": "input-data-quality", "gold_trigger": "unknown", "acceptable_forms": [], "notes": "编码转换错误源头脏数据"}
+{"id": "c033", "report": "导入的商品图片大面积打不开，链接点开是404", "gold_form": "input-data-quality", "gold_trigger": "unknown", "acceptable_forms": ["lifecycle-cleanup"], "notes": "附件文件失效"}
+{"id": "c034", "report": "三年前的订单在系统里查不到了，客户要开票找不到记录", "gold_form": "lifecycle-cleanup", "gold_trigger": "time-boundary", "acceptable_forms": ["permission-identity"], "notes": "过期归档清理"}
+{"id": "c035", "report": "用户注销账号后，他发布的评论还在，别人还能看到", "gold_form": "lifecycle-cleanup", "gold_trigger": "manual", "acceptable_forms": ["permission-identity"], "notes": "注销连带清理不完整"}
+{"id": "c036", "report": "支付成功通知没收到，订单状态也没更新，用户以为没付成又付了一次", "gold_form": "external-dependency", "gold_trigger": "external-event", "acceptable_forms": ["chain-break", "duplicate-idempotency"], "notes": "边界：回调丢失表现为链路断点"}
+{"id": "c037", "report": "活动规则配置的是满100可用，用户满100却用不了，运营检查配置没问题", "gold_form": "spec-mismatch", "gold_trigger": "unknown", "acceptable_forms": ["rule-config-masterdata"], "notes": "边界：代码判定大于100而非大于等于"}
+{"id": "c038", "report": "两边金额差0.01，财务和运营各说自己的数是对的", "gold_form": "calculation-precision", "gold_trigger": "unknown", "acceptable_forms": ["data-inconsistency"], "notes": "边界：分摊尾差"}
+{"id": "c039", "report": "发版第二天开始有用户投诉收不到验证码，之前从没出现过", "gold_form": "change-introduced", "gold_trigger": "change", "acceptable_forms": ["chain-break", "external-dependency"], "notes": "边界：变更引入短信通道配置错误"}
+{"id": "c040", "report": "库存显示有货但下单失败，刷新几次后库存变0了", "gold_form": "data-inconsistency", "gold_trigger": "unknown", "acceptable_forms": ["async-timing"], "notes": "边界：读写分离延迟"}
+{"id": "c041", "report": "规则刚调整完，问题就消失了，但没人知道之前为什么出问题", "gold_form": "rule-config-masterdata", "gold_trigger": "change", "acceptable_forms": ["spec-mismatch"], "notes": "边界：规则生效范围误伤"}
+{"id": "c042", "report": "任务重跑后数据对了，但没人敢保证下次不出问题", "gold_form": "async-timing", "gold_trigger": "unknown", "acceptable_forms": ["partial-compensation"], "notes": "边界：竞态靠重跑掩盖"}
+{"id": "c043", "report": "外部接口返回成功，但我们这边数据没更新", "gold_form": "external-dependency", "gold_trigger": "external-event", "acceptable_forms": ["partial-compensation", "chain-break"], "notes": "边界：对方假成功"}
+{"id": "c044", "report": "新规则上线后老订单的金额被重新计算变了", "gold_form": "change-introduced", "gold_trigger": "change", "acceptable_forms": ["rule-config-masterdata", "calculation-precision"], "notes": "边界：变更触发存量重算"}
+{"id": "c045", "report": "用户说没操作过，账号里却多了一笔订单", "gold_form": "manual-out-of-band", "gold_trigger": "manual", "acceptable_forms": ["permission-identity"], "notes": "边界：疑似盗号或人工代下单"}
+{"id": "c046", "report": "用户反馈页面字体在某些手机上显示特别大，按钮被挤出屏幕", "gold_form": "unclassified", "gold_trigger": "unknown", "acceptable_forms": [], "notes": "前端适配问题，不属业务机制分类"}
+{"id": "c047", "report": "客服电话打进来全是杂音，客户听不清", "gold_form": "unclassified", "gold_trigger": "unknown", "acceptable_forms": [], "notes": "通信线路问题"}
+{"id": "c048", "report": "办公室打印机打出的面单条码扫不出来", "gold_form": "unclassified", "gold_trigger": "unknown", "acceptable_forms": [], "notes": "硬件问题"}

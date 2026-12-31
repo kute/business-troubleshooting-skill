@@ -1,0 +1,30 @@
+# 业务系统 profile：领域速查只进这里，不进 Skill 本体
+system: ""                  # 系统名
+domains: []                 # 业务域清单（信号词 -> 域，用于路由）
+identifier_registry:        # 标识符登记表：排查入口强制路由依据
+  - pattern: ""             # 编号形态（前缀/正则/长度）
+    candidates: []          # 候选域+对象（同形编号多域复用时全列）
+    object_tables: []       # 各候选对象的主表/对接表（存在性检查用）
+    notes: ""               # 易混点（如外部唯一键与台账行同形）
+objects:                    # 核心业务对象
+  - type: ""                # 如 订单/申请单/结算单
+    id_pattern: ""          # 单号形态（识别用）
+    state_fields: []        # 多维状态字段与枚举全集
+    lifecycle: ""           # 状态机要点/主流程
+evidence_surfaces:          # 五证据面接入情况（缺失明说）
+  logs: {tool: "", coverage: "", limits: ""}
+  data_readonly: {mode: "api|replica|prod-readonly|none", scope: "", limits: ""}
+  code: {repos: [], index: ""}
+  config_switch: {tool: "", whitelist: ""}
+  change_events: {source: "有|无（靠人工时间坐标）"}
+  upstream_downstream: []   # 上下游系统与回执查询方式
+knowledge:                  # 知识契约登记（见 references/knowledge-adapter.md）
+  workspace: "troubleshooting/"   # 工作区沉淀目录（必有，setup 时建立）
+  form: "none|internal|external"  # 无库=工作区即知识库
+  case_base: ""             # 案例库位置（内部/外部）
+  rule_base: ""             # 规则库位置
+  recall: "有|无"           # 召回接法；无则排查声明降级
+  write_gate: "人审提案"     # 写知识库的门槛，禁止直写生效
+  desensitization: ""       # 出工作区的脱敏要求
+audiences: {pm: "", ops: "", dev: ""}   # 各受众的输出渠道与口径
+safety: {desensitization_coverage: "见覆盖表链接", write_approval: ""}

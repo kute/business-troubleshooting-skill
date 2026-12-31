@@ -1,0 +1,2 @@
+{"id":"c001","report":"某渠道订单全部提示配置不存在，昨天还好，无配置变更","gold_form":"external-dependency","gold_trigger":"external-event","acceptable_forms":["rule-config-masterdata"],"notes":"示例：错误被兜底包装"}
+{"id":"c002","report":"满200减30没生效，系统无报错","gold_form":"spec-mismatch","gold_trigger":"unknown","acceptable_forms":["rule-config-masterdata"],"notes":"示例：口径不符"}

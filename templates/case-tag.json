@@ -1,0 +1,41 @@
+{
+  "case_id": "opaque-id",
+  "form": "state-flow | chain-break | duplicate-idempotency | data-inconsistency | rule-config-masterdata | external-dependency | async-timing | partial-compensation | permission-identity | change-introduced | capacity-backlog | manual-out-of-band | spec-mismatch | calculation-precision | input-data-quality | lifecycle-cleanup | unclassified",
+  "form_secondary": [],
+  "domain": "",
+  "object_type": "",
+  "evidence_surfaces_used": [
+    "state-machine",
+    "rule-config",
+    "upstream-downstream",
+    "consistency",
+    "change-events"
+  ],
+  "root_cause_family": "",
+  "conclusion_level": "proven | inferred | pending",
+  "trigger": "change | capacity | external-event | manual | time-boundary | latency-timeout | unknown",
+  "amplifier": "",
+  "mitigation": "",
+  "diagnosis_correct": null,
+  "mitigation_correct": null,
+  "human_decision": {
+    "option": "",
+    "decider_role": "",
+    "agree_with_agent": null,
+    "reason_if_disagree": ""
+  },
+  "recall": {
+    "hit": false,
+    "case_ref": ""
+  },
+  "cost": {
+    "calls": null,
+    "tokens": null,
+    "duration_ms": null
+  },
+  "track_record": {
+    "hits": 0,
+    "resolved": 0,
+    "failed": 0
+  }
+}
