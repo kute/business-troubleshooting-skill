@@ -67,5 +67,6 @@ Agent 给 verdict + 证据 + 选项，交人决断。unresolved 是一等答案�
 - [references/safety-governance.md](references/safety-governance.md) — 脱敏覆盖表、权限、写操作、补偿纪律
 - [references/learning-loop.md](references/learning-loop.md) — 轨迹、打标、召回、知识提炼沉淀、评测与进化
 - [references/knowledge-adapter.md](references/knowledge-adapter.md) — 知识契约：工作区沉淀（必有）与无库/内部/外部知识库适配
+- [scripts/setup.py](scripts/setup.py) — 初始化脚手架：建工作区、校验 profile 完整性
 - [templates/](templates/) — profile / verdict 报告 / 轨迹 / 打标 schema / 工具目录
 - [examples/](examples/) — profile 适配示例（脱敏示意）

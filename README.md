@@ -44,8 +44,16 @@
 
 ## 初始化 Setup（新系统接入）
 
-按 `references/profile-setup.md` 六步，接入完成的标准是冒烟验证
-通过，不是文件写完：
+setup 分两半：确定性部分跑脚本，查证部分由 Agent 按
+`references/profile-setup.md` 六步完成。接入完成的标准是冒烟验证
+通过，不是文件写完。
+
+```bash
+# 1. 脚手架：建工作区（profile/trajectories/cases/knowledge），幂等不覆盖
+python3 scripts/setup.py init <workspace>/troubleshooting --system <系统名>
+# 2. Agent 查证填写 profile 后校验完整性（占位未填会逐项报 FAIL）
+python3 scripts/setup.py check <workspace>/troubleshooting
+```
 
 1. **盘点仓库与域**：全部关联仓库按业务域分组，每域记信号词；
 2. **识别业务对象**：核心单据、单号形态、多维状态枚举（从代码取
@@ -97,6 +105,7 @@
 - `examples/` — 排查示例、profile 适配示例（采购域，脱敏示意）
 - `evals/` — 分类与过程评测用例和报告（合成用例；真实案例
   评测只在接入系统工作区内进行，真实标识不进本仓）
+- `scripts/setup.py` — 初始化脚手架（建工作区+profile 完整性校验）
 - `tests/` — 静态契约校验与轨迹完整性校验：
   `python3 tests/check.py` 校验本体，
   `python3 tests/check.py <trajectory.md> [case-tag.json]` 校验一条轨迹

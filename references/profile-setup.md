@@ -2,6 +2,9 @@
 
 目标：给一个没接入过的业务系统，一步步生成可用的 profile，
 并验证证据面真实可用——不是填表，是查证后填表。
+确定性部分先跑 `scripts/setup.py init <workspace>/troubleshooting`
+建工作区与模板；六步查证填写后跑 `scripts/setup.py check`
+校验完整性，占位未填不许上线。
 
 ## 步骤
 
